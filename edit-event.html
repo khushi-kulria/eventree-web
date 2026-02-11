@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Event | Eventree</title>
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">🌱 Eventree</a>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h1 class="form-title">Edit Event</h1>
+
+      <form class="event-form" id="editForm">
+
+        <input type="text" id="title" />
+        <select id="category">
+          <option>Tech</option>
+          <option>Music</option>
+          <option>Art</option>
+          <option>Sports</option>
+        </select>
+
+        <input type="date" id="date" />
+        <input type="time" id="time" />
+
+        <input type="text" id="location" />
+        <input type="text" id="poster" />
+
+        <button type="submit" class="btn-primary">Update Event</button>
+
+      </form>
+    </section>
+  </main>
+
+  <script src="js/edit-event.js"></script>
+</body>
+</html>

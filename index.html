@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Eventree | Discover Campus Events</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+</head>
+
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="navbar">
+    <a href="index.html" class="logo">🌱 Eventree</a>
+
+
+    <nav class="nav">
+      <a href="index.html">Discover</a>
+      <a href="#">My Events</a>
+      <a href="#">Calendar</a>
+    </nav>
+
+    <div class="auth-area">
+      <button class="btn-outline">Sign In</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <span class="hero-badge">Your campus · Your events</span>
+
+      <h1 class="hero-title">
+        Discover <span>Campus Events</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Explore what’s happening around your college. Join events, meet people, and never miss out.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-primary">Explore Events</button>
+        <a href="create-event.html" class="btn-outline">Create Event</a>
+
+      </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section class="events">
+      <h2 class="section-title">Upcoming Events</h2>
+
+      <!-- IMPORTANT: JS will inject cards here -->
+      <div class="event-grid" id="eventGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 Eventree · Made for students</p>
+  </footer>
+
+  
+  <!-- JS -->
+   <script src="js/auth.js"></script>
+
+  <script src="js/render-events.js"></script>
+
+</body>
+</html>
