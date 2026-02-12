@@ -1,4 +1,4 @@
-// Render Events with Ownership + Login Gating
+// STEP 15: Render Events with Per-User RSVP + Ownership
 
 const grid = document.getElementById("eventGrid");
 
@@ -21,7 +21,18 @@ function renderEvents() {
     });
 
     const currentUser = authManager.getCurrentUser();
+    const isLoggedIn = authManager.isLoggedIn();
 
+    const isGoing =
+      currentUser &&
+      event.attendees &&
+      event.attendees.includes(currentUser.uid);
+
+    const goingCount = event.attendees
+      ? event.attendees.length
+      : 0;
+
+    // 🔐 Ownership logic
     let actionButtons = "";
 
     if (
@@ -47,11 +58,11 @@ function renderEvents() {
       </div>
 
       <div class="event-footer">
-        <span class="event-going">👥 ${event.going} Going</span>
+        <span class="event-going">👥 ${goingCount} Going</span>
 
         <div style="display:flex; gap:0.5rem;">
-          <button class="btn-primary rsvp-btn ${event.rsvped ? "going" : ""}">
-            ${event.rsvped ? "Going" : "RSVP"}
+          <button class="btn-primary rsvp-btn ${isGoing ? "going" : ""}">
+            ${isGoing ? "Going" : "RSVP"}
           </button>
           ${actionButtons}
         </div>
@@ -62,14 +73,23 @@ function renderEvents() {
     card.querySelector(".rsvp-btn").addEventListener("click", (e) => {
       e.stopPropagation();
 
-      if (!authManager.isLoggedIn()) {
+      if (!isLoggedIn) {
         window.location.href =
           `login.html?redirect=${encodeURIComponent(window.location.href)}`;
         return;
       }
 
-      event.rsvped = !event.rsvped;
-      event.going += event.rsvped ? 1 : -1;
+      const user = authManager.getCurrentUser();
+
+      if (!event.attendees) event.attendees = [];
+
+      const userIndex = event.attendees.indexOf(user.uid);
+
+      if (userIndex === -1) {
+        event.attendees.push(user.uid);
+      } else {
+        event.attendees.splice(userIndex, 1);
+      }
 
       localStorage.setItem("events", JSON.stringify(events));
       renderEvents();

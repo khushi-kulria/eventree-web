@@ -1,4 +1,4 @@
-// STEP 14A: Auth State Manager (no Firebase yet)
+// Auth State Manager
 
 const AUTH_KEY = "authUser";
 
@@ -8,12 +8,12 @@ function getCurrentUser() {
   return user ? JSON.parse(user) : null;
 }
 
-// Log in user (TEMP – Firebase will replace this)
+// Store user locally
 function setCurrentUser(user) {
   localStorage.setItem(AUTH_KEY, JSON.stringify(user));
 }
 
-// Log out user
+// Clear user locally
 function logoutUser() {
   localStorage.removeItem(AUTH_KEY);
 }
@@ -23,7 +23,6 @@ function isLoggedIn() {
   return !!getCurrentUser();
 }
 
-// Expose globally
 window.authManager = {
   getCurrentUser,
   setCurrentUser,

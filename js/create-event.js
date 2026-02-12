@@ -1,6 +1,6 @@
-// STEP 14E: Create Event with Ownership
+// STEP 15: Create Event (Per-User RSVP Model)
 
-// 🔒 Gate page access (extra safety, in case HTML check is removed)
+// 🔒 Ensure user is logged in
 if (!authManager.isLoggedIn()) {
   window.location.href = "login.html?redirect=create-event.html";
 }
@@ -12,7 +12,6 @@ form.addEventListener("submit", function (e) {
 
   const currentUser = authManager.getCurrentUser();
 
-  // Safety check (should never fail if gating works)
   if (!currentUser) {
     window.location.href = "login.html?redirect=create-event.html";
     return;
@@ -26,13 +25,11 @@ form.addEventListener("submit", function (e) {
     time: document.getElementById("time").value,
     location: document.getElementById("location").value,
     poster: document.getElementById("poster").value,
-    going: 0,
-    rsvped: false,
-    createdBy: currentUser.uid   // 🔑 Ownership stored here
+    attendees: [],            // ✅ Per-user RSVP system
+    createdBy: currentUser.uid
   };
 
   const events = JSON.parse(localStorage.getItem("events")) || [];
-
   events.push(newEvent);
 
   localStorage.setItem("events", JSON.stringify(events));
