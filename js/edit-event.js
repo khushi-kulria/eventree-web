@@ -11,6 +11,16 @@ if (!event) {
   window.location.href = "index.html";
 }
 
+const currentUser = authManager.getCurrentUser();
+
+if (
+  !currentUser ||
+  (currentUser.uid !== event.createdBy && currentUser.role !== "admin")
+) {
+  alert("You are not allowed to edit this event.");
+  window.location.href = "index.html";
+}
+
 // Prefill form
 document.getElementById("title").value = event.title;
 document.getElementById("category").value = event.category;
